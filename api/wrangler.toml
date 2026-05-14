@@ -1,0 +1,8 @@
+# vyske API (Cloudflare Workers)
+# Secrets (SUPABASE_*, etc.) は `wrangler secret put <NAME>` で管理する。
+# ローカルでは api/.dev.vars を参照する（リポジトリには含めない）。
+
+name = "vyske-api"
+main = "src/index.ts"
+compatibility_date = "2026-05-14"
+compatibility_flags = ["nodejs_compat"]

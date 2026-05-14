@@ -1,6 +1,61 @@
-# 環境構築方法
+# vyske
 
-TBD
+## 環境構築
+
+前提: **Node.js 24 LTS**（Active LTS）、**Make**（Linux / macOS / WSL に標準同梱）、**npm**（Node 同梱）。ルートの workspaces は使わず、`frontend/` と `api/` がそれぞれ独立した `package.json` を持ちます。
+
+1. リポジトリを clone したディレクトリで作業する。
+2. 依存関係のインストール:
+
+   ```bash
+   make install
+   ```
+
+3. 環境変数ファイルを例からコピーし、値を埋める（ローカルで API とフロントをつなぐときは下表を参照）。
+
+   ```bash
+   cp frontend/.env.example frontend/.env
+   cp api/.dev.vars.example api/.dev.vars
+   ```
+
+4. 開発サーバー（ホスト上で直接起動）:
+
+   ```bash
+   make dev-api    # http://localhost:8787 （別ターミナル）
+   make dev-frontend
+   ```
+
+   ブラウザで `http://localhost:5173` を開くと、API の `GET /health` の結果が表示されます。
+
+### Make ターゲット
+
+| ターゲット       | 内容                                      |
+|------------------|-------------------------------------------|
+| `make install`   | `frontend` / `api` で `npm install`       |
+| `make check`     | 両方で lint + typecheck + format（check） |
+| `make test`      | 両方でユニットテスト実行                  |
+| `make dev-frontend` | `frontend` で Vite dev（5173）         |
+| `make dev-api`   | `api` で Wrangler dev（8787）            |
+
+### 環境変数（Phase 0）
+
+| 配置             | 変数名                        | 用途 |
+|------------------|-------------------------------|------|
+| `frontend/.env`  | `VITE_API_BASE_URL`           | API のオリジン（例: `http://localhost:8787`） |
+| `frontend/.env`  | `VITE_SUPABASE_URL`           | 将来の Supabase クライアント用（Phase 0 は未使用可） |
+| `frontend/.env`  | `VITE_SUPABASE_ANON_KEY`      | 同上 |
+| `api/.dev.vars`  | `SUPABASE_URL`                | サーバ連携用（Phase 0 は未使用可） |
+| `api/.dev.vars`  | `SUPABASE_JWT_AUD`            | 同上 |
+| `api/.dev.vars`  | `SUPABASE_SERVICE_ROLE_KEY`   | 同上（**機密**。ログやコミットに載せないこと） |
+| `api/.dev.vars`  | `FRONTEND_ORIGIN`             | CORS で許可するブラウザのオリジン（例: `http://localhost:5173`） |
+
+本番のシークレットは `wrangler secret put <NAME>` で管理します（`api/wrangler.toml` 参照）。
+
+### 補足
+
+- **contracts/**: Phase 0 はプレースホルダのみ。OpenAPI 契約は T1-5 以降。
+- **Supabase ローカル / Docker**: Phase 0 では扱わない。T1-1 で CLI 手順を README に追加予定。
+- **CI**: T0-2。Terraform / Wrangler の環境分割: T0-3。
 
 # プロジェクトの進め方
 
@@ -25,6 +80,7 @@ GitHub CLI をインストールしておいてください。
 ### Plan
 
 Plan モードで以下のスキルを使ってください。
+
 ```
 /gdlc-plan タスクID等
 ```
@@ -39,5 +95,4 @@ Plan モードで以下のスキルを使ってください。
 
 ### 実装、Pull Request
 
-実装したら、`/git-commit` でプロジェクトに沿った形式のコミットをします。　PR 作成では `/create-pr` も使用可能です。
-
+実装したら、`/git-commit` でプロジェクトに沿った形式のコミットをします。PR 作成では `/create-pr` も使用可能です。

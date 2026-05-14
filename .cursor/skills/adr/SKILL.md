@@ -3,8 +3,9 @@ name: adr
 description: ADR (Architecture Decision Record) を docs/adrs/ に作成する。新規 ADR の作成時に使用。
 ---
 
-main ブランチとの差異を確認し、template.md を使って `docs/adrs/{通し番号}-{タイトル}.md` を日本語で作成してください。
+main ブランチとの差異を確認し、template.md を使って `docs/adrs/{通し番号}-{title}.md` を作成してください。
 
+- ファイル名の title は英語で、本文は英語です。
 - Source URL は、引数に参照元 URL が含まれる場合のみ設定してください
 - 引数に含まれる背景情報、論点、参照資料をもとに ADR を作成してください
 - Contributor は `$(git config user.name)<$(git config user.email)>` 

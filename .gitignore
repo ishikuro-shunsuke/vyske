@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# env (Phase 0: keys documented in *.example only)
+frontend/.env
+api/.dev.vars
+
+# build / cache
+frontend/dist/
+api/dist/
+api/.wrangler/
+*.tsbuildinfo
+.vite/
+
+# logs / OS
+*.log
+.DS_Store

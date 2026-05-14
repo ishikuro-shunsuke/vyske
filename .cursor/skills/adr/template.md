@@ -1,7 +1,6 @@
 # {Title}
 
 - ID: ADR-0001
-- Source URL:
 - Date: yyyy-MM-dd
 - Contributor:
 

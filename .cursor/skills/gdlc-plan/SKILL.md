@@ -3,13 +3,16 @@ name: gdlc-plan
 description: アサインされた docs/inception/tasks.md のタスクについて、Plan モードの対話を docs/plans/ のコミット可能な実装計画に落とし込む。実装前の計画作成、タスク選定、設計判断、手作業、上流フィードバックの整理時に使用。
 ---
 
-アサインされたタスクを実装に移す前に、Plan モードで調査・対話し、その結果を `docs/plans/` に作成してください。
+アサインされたタスクを実装に移す前に、Plan モードで調査・対話し、その結果を リポジトリ内の `docs/plans/` に残してください。
 
 ## Plan モードでの進め方
 
 1. アサイン対象が不明な場合は、`docs/inception/tasks.md` のどのタスクを扱うかユーザーに確認してください。
 2. まだ Plan モードでない場合は、Plan モードへの切り替えを提案してください。
-3. ユーザーとの対話で方針を確定し、実装計画を `docs/plans/{YYYYMMDDHHmmss}_{task-id-and-topic}.md` に残してください。
+3. ユーザーとの対話で方針を確定したら、最終版の実装計画を `docs/plans/{YYYYMMDDHHmmss}_{task-id-and-topic}.md` に新規作成する。
+4. `docs/plans/` へのファイル作成が完了してから、実装フェーズへ進むかユーザーに確認する。
+
+**注意**: Cursor の Plan 機能や `CreatePlan` ツールは、既定では ワークスペース外（例: `~/.cursor/plans/`）に Plan ファイルを生成することがある。それは IDE 用のドラフトでありこのスキルの成果物ではない。
 
 過去 Plan ファイルは参照不要ですが、同じタスクや同じ Issue の継続作業では確認してもよいです。
 
