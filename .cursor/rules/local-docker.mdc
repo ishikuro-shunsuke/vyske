@@ -1,0 +1,11 @@
+---
+description: "Docker の起動とコマンド実行の共通運用"
+alwaysApply: true
+---
+
+このリポジトリで Docker を使う作業では、`README.md` の Docker 操作に従い、`docker compose` を使う。フロントエンド、バックエンドのアプリケーションは OS のコマンドラインは直接使えない。
+
+- サービス起動は `docker compose up -d` を使う。
+- コンテナ内でコマンドを実行するときは `docker compose exec` を使う。
+- `docker compose run --rm` は `cmd` や `entrypoint` の影響で期待どおり実行できないことがあるため、基本使わない。
+- terraform の操作は docker では行わず、OS のコマンドを使用する
